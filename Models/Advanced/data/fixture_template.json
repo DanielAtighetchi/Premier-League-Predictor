@@ -1,0 +1,229 @@
+{
+  "date": "YYYY-MM-DD",
+  "home": "EXACT HOME TEAM NAME",
+  "away": "EXACT AWAY TEAM NAME",
+  "source": null,
+  "rating_system": null,
+  "kickoff_utc": null,
+  "cutoff_utc": null,
+  "weather": {
+    "kind": "forecast",
+    "source": null,
+    "available_at": null,
+    "valid_at": null,
+    "temperature_c": null,
+    "precipitation_mm": null,
+    "wind_kph": null,
+    "humidity_pct": null
+  },
+  "home_lineup": {
+    "confirmed": false,
+    "available_at": null,
+    "players": [
+      {
+        "player_id": null,
+        "name": null,
+        "role": "GK",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LCB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RCB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "DM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LCM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RCM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LW",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "ST",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RW",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      }
+    ]
+  },
+  "away_lineup": {
+    "confirmed": false,
+    "available_at": null,
+    "players": [
+      {
+        "player_id": null,
+        "name": null,
+        "role": "GK",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LCB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RCB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RB",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "DM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LCM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RCM",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "LW",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "ST",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      },
+      {
+        "player_id": null,
+        "name": null,
+        "role": "RW",
+        "rating": null,
+        "rating_available_at": null,
+        "rating_source": null,
+        "rating_basis": "prior_matches"
+      }
+    ]
+  }
+}

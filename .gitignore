@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Generated research artifacts
+Models/Research/*/cache/
+Models/Research/*/runs/
+
+# Third-party datasets
+Data/**/*.csv
+Data/**/*.json
+Data/**/*.xlsx
+Data/**/*.parquet
+Models/**/data/raw/
+Models/Research/*/sources/
+
+# Serialized machine learning models
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# Local environments (including symlinks) and private install outputs
+.venv
+venv
+Models/Research/*/install/

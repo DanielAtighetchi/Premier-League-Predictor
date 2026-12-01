@@ -1,0 +1,74 @@
+# Compare ratings and form
+
+Double-click **Premier League Predictor/Start.command → 9** to run all three
+experiments sequentially. Results open in your browser when training finishes.
+Use **option 10** to reopen the saved comparison without training.
+
+1. FIFA team ratings only.
+2. FIFA team ratings + the main form workbook's data (menu option 7).
+3. FIFA team ratings + the preseason backup's data (menu option 8).
+
+Each experiment trains logistic regression and the neural network, so the report
+has six candidate rows, plus a frequency baseline. Compare rows using the same
+learner to judge the change in inputs. Lower log loss is better.
+
+Training uses 2004–05 through 2023–24. Validation is 2024–25; test is 2025–26.
+The same 7,600 / 380 / 380 fixtures are used for every input set. Default training
+is 400 gradient steps, seed 42, with the same regularization and learner code.
+Training-column standardization and imputation are fitted without validation
+or test results. Validation log loss selects among the six candidates before
+test scores are calculated. Nothing refits on the test season in this workflow.
+
+The ratings inputs are home and away overall, attack, midfield and defence.
+Each form window adds point share, goals for/against per game, the fraction of
+the window available, and a missing-data flag, separately for each team.
+There are no other legacy Elo, rest, head-to-head, lineup or weather features.
+Form weighting is learned; no fixed 75/25 blend is applied.
+
+The main form has 3/5/10 windows and blank form for each team's first three
+league games. The saved backup has 5/10 windows with recorded preseason games.
+Thus this compares your two files; it does not isolate preseason from the
+different window choices. Neither source file is modified by training.
+
+All fixtures are retained. Missing form values receive an internal training-set
+column mean plus a missing-data flag. This is an input-processing choice, not a
+new recorded result: your worksheet cells remain blank. Genuine 0% form stays 0%.
+Partial windows include their actual games-used fraction as an input.
+
+**This is an exploratory historical comparison.** Exact FIFA archive snapshot
+dates are unverified; ratings may include changes from after the match being
+predicted. The previous 2025–26 test scores have already been viewed. These
+scores are not evidence of leakage-safe future prediction performance.
+
+Files saved in **Results/Comparisons/**:
+
+- `READ_RESULTS.html`: readable browser report.
+- `READ_RESULTS.md`: the same methods and comparison in text.
+- `comparison.csv`: numeric score table.
+- `evaluation.json`: full metrics, input hashes, feature names and missingness.
+- `evaluation_models.json`: training-only fitted weights and preprocessing.
+- `test_predictions.csv`: probabilities for the same 380 test matches.
+
+To run from Terminal in the project folder:
+
+```sh
+./Start.command compare
+```
+
+To change the number of gradient steps or seasons explicitly:
+
+```sh
+./Start.command compare --epochs 400 --validation-season 2024-25 --test-season 2025-26
+```
+
+These commands use the saved JSON snapshots. They do not download or refresh
+match data, or replace the existing Starter and Advanced models.
+The JSON files correspond to the workbooks opened by options 7 and 8. Edits made
+only inside Excel are not read by this experiment; the JSON must also be updated.
+
+## New xG and bookmaker benchmark tests
+
+Use Start.command **13** to rerun the shared-history xG experiment, or **14**
+to open its saved results. See XG_TESTS.md for inputs, train/validation/test
+seasons, odds timing, uncertainty estimates and limitations. Options 9 and 10
+continue to run/open the original ratings/form experiment.
