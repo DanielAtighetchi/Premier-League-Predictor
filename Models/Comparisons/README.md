@@ -1,12 +1,10 @@
 # Compare ratings and form
 
-Double-click **Premier League Predictor/Start.command → 9** to run all three
-experiments sequentially. Results open in your browser when training finishes.
-Use **option 10** to reopen the saved comparison without training.
+This guide documents the original ratings/form comparisons. The public checkout contains the experiment code, but not the external datasets, fitted models, or original launcher. See [aggregate results](../../Results/README.md) and [data provenance](../../DATA_SOURCES.md). The three original feature sets were:
 
 1. FIFA team ratings only.
-2. FIFA team ratings + the main form workbook's data (menu option 7).
-3. FIFA team ratings + the preseason backup's data (menu option 8).
+2. FIFA team ratings + the main form workbook's data.
+3. FIFA team ratings + the preseason backup's data.
 
 Each experiment trains logistic regression and the neural network, so the report
 has six candidate rows, plus a frequency baseline. Compare rows using the same
@@ -27,12 +25,12 @@ Form weighting is learned; no fixed 75/25 blend is applied.
 
 The main form has 3/5/10 windows and blank form for each team's first three
 league games. The saved backup has 5/10 windows with recorded preseason games.
-Thus this compares your two files; it does not isolate preseason from the
+Thus this compares two feature inputs; it does not isolate preseason from the
 different window choices. Neither source file is modified by training.
 
 All fixtures are retained. Missing form values receive an internal training-set
 column mean plus a missing-data flag. This is an input-processing choice, not a
-new recorded result: your worksheet cells remain blank. Genuine 0% form stays 0%.
+new recorded result: source worksheet cells remain blank. Genuine 0% form stays 0%.
 Partial windows include their actual games-used fraction as an input.
 
 **This is an exploratory historical comparison.** Exact FIFA archive snapshot
@@ -40,7 +38,7 @@ dates are unverified; ratings may include changes from after the match being
 predicted. The previous 2025–26 test scores have already been viewed. These
 scores are not evidence of leakage-safe future prediction performance.
 
-Files saved in **Results/Comparisons/**:
+Files generated in **Results/Comparisons/** during a full local run (not bundled):
 
 - `READ_RESULTS.html`: readable browser report.
 - `READ_RESULTS.md`: the same methods and comparison in text.
@@ -49,26 +47,20 @@ Files saved in **Results/Comparisons/**:
 - `evaluation_models.json`: training-only fitted weights and preprocessing.
 - `test_predictions.csv`: probabilities for the same 380 test matches.
 
-To run from Terminal in the project folder:
+After restoring the original permitted inputs in the paths required by the code, install NumPy and run from `Models/Comparisons`:
 
 ```sh
-./Start.command compare
+python compare.py
 ```
 
 To change the number of gradient steps or seasons explicitly:
 
 ```sh
-./Start.command compare --epochs 400 --validation-season 2024-25 --test-season 2025-26
+python compare.py --epochs 400 --validation-season 2024-25 --test-season 2025-26
 ```
 
-These commands use the saved JSON snapshots. They do not download or refresh
-match data, or replace the existing Starter and Advanced models.
-The JSON files correspond to the workbooks opened by options 7 and 8. Edits made
-only inside Excel are not read by this experiment; the JSON must also be updated.
+These commands require the saved JSON snapshots; they do not download or refresh match data. Edits made only inside Excel are not read by this experiment. The required JSON inputs must be restored separately.
 
 ## New xG and bookmaker benchmark tests
 
-Use Start.command **13** to rerun the shared-history xG experiment, or **14**
-to open its saved results. See XG_TESTS.md for inputs, train/validation/test
-seasons, odds timing, uncertainty estimates and limitations. Options 9 and 10
-continue to run/open the original ratings/form experiment.
+See [XG_TESTS.md](XG_TESTS.md) for the original shared-history xG experiment, input requirements, train/validation/test seasons, odds timing, uncertainty estimates and limitations. The entry script is `xg_compare.py`; full evaluation requires external source snapshots.

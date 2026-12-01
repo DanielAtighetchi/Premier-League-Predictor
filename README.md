@@ -4,6 +4,10 @@
 
 A local research pipeline that estimates the probability of home win, draw and away win in English Premier League matches. It progresses from interpretable NumPy baselines to advanced feature engineering, chronological validation and model/ensemble comparisons.
 
+> **Start here:** [Historical results](Results/README.md) · [Starter model](Models/Starter/README.md) · [Advanced model and offline checks](Models/Advanced/README.md) · [Data provenance](DATA_SOURCES.md)
+>
+> This public repository contains source code and aggregate historical results, not the original datasets or fitted models.
+
 ## Project highlights
 
 - 293 development model configurations and 3,345 distinct ensemble rules explored.
@@ -32,6 +36,8 @@ flowchart LR
 
 In the subsequent frozen evaluation on 2,280 matches from 2020–21 to 2025–26, the selected ensemble achieved **53.5%** accuracy and **0.9795** log loss. The original control achieved **53.6%** and **0.9819** on the same matches. The 60% accuracy target was not achieved; greater model complexity did not reliably improve accuracy.
 
+![Rolling-season accuracy of ratings + form logistic regression compared with a frequency baseline](Results/rolling-season-accuracy.svg)
+
 See [aggregate evaluation results](Results/README.md) for experimental design and limitations.
 
 ## Repository layout
@@ -57,16 +63,16 @@ python -m pip install -r requirements.txt
 python start.py --help
 ```
 
-The starter's download command retrieves OpenFootball result files. Review the [starter guide](Models/Starter/README.md) and source terms before fetching data.
+The starter's `python start.py download` command retrieves OpenFootball result files. Then `python start.py train` trains and evaluates the local models. Review the [starter guide](Models/Starter/README.md) and source terms before fetching data. No pre-trained model is included.
 
-For offline synthetic checks, from the repository root with NumPy installed:
+For offline synthetic checks, open a fresh terminal at the repository root with NumPy installed (or activate the environment created above):
 
 ```sh
 cd Models/Advanced
 python -m unittest test_advanced
 ```
 
-Research dependencies are listed separately in [requirements.txt](Models/Research/2026-11-16/requirements.txt). The full historical experiment requires external data, original snapshots, frozen configurations and intermediate run artifacts that are not included in this source-only export. The retained model guides describe the original full local project; referenced raw tables and detailed output files may not exist here.
+Research dependencies are listed separately in [requirements.txt](Models/Research/2026-11-16/requirements.txt). The full historical experiment requires external data, original snapshots, frozen configurations and intermediate run artifacts that are not included in this source-only export. The comparison guides document the original full research setup; archived source files and detailed outputs are not bundled. The independent starter and synthetic advanced checks are the intended entry points for a fresh clone.
 
 ## Limitations and data provenance
 

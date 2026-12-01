@@ -11,4 +11,4 @@ This source-only export intentionally omits original datasets, third-party raw t
 
 The included data guides describe the original schemas and provenance. Do not redistribute restricted input tables or substitute data from later dates while claiming exact historical reproduction. No general license to third-party data is granted by this project.
 
-The public export should be imported into a **new Git repository from the ZIP snapshot**, not published as this private branch with its ancestor history. Confirm ownership and any third-party code or documentation rights before public release. The credential check was pattern-based, not a comprehensive security audit.
+This public repository was created from a clean source-only snapshot, without the private research repository's ancestor history. The private archive remains separate. Any further publication of third-party code, documentation or data requires the relevant rights. The credential check was pattern-based, not a comprehensive security audit.

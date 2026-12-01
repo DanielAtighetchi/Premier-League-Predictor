@@ -19,6 +19,21 @@ These are reported metrics from the original private research project; the exper
 | Frequency baseline | 43.9% | 1.0700 |
 | Validation-selected original model | 53.6% | 0.9745 |
 
+### Season-by-season accuracy
+
+| Test season | Ratings + form / logistic | Frequency baseline |
+| --- | ---: | ---: |
+| 2018–19 | 60.3% | 47.6% |
+| 2019–20 | 52.4% | 45.3% |
+| 2020–21 | 52.9% | 37.9% |
+| 2021–22 | 54.7% | 42.9% |
+| 2022–23 | 53.9% | 48.4% |
+| 2023–24 | 57.9% | 46.1% |
+| 2024–25 | 52.1% | 40.8% |
+| 2025–26 | 49.7% | 42.6% |
+
+![Accuracy by season](rolling-season-accuracy.svg)
+
 ## November 2026 research campaign
 
 293 development model configurations, 3,345 distinct ensemble rules and 31 frozen base candidates. Development: 2016–17 to 2019–20. Evaluation: 2020–21 to 2025–26 (2,280 matches).

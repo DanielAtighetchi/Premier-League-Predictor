@@ -1,8 +1,6 @@
-# Your first Premier League prediction model
+# Starter model: Elo, recent form and NumPy classifiers
 
-This project is designed for your MacBook Air (Apple M4, 16 GB RAM). It trains locally on the CPU. It is deliberately small enough to read and experiment with while learning Python.
-
-**Current status:** the project is prepared, but real match data has not been downloaded and no model has been trained on real Premier League results. Network permission was not granted during setup. Synthetic checks exercise the code only; they do not establish prediction accuracy.
+A small CPU-based match-outcome pipeline using NumPy. The historical project trained and evaluated models on real Premier League results; this public checkout omits the original data and fitted weights. Download and train locally before prediction. See [the project overview](../../README.md) and [aggregate research results](../../Results/README.md).
 
 ## First run
 
@@ -12,7 +10,7 @@ This project is designed for your MacBook Air (Apple M4, 16 GB RAM). It trains l
 4. Open **results/READ_RESULTS.md** to see the comparison.
 5. Choose **3** for the exact team names, then **4** to predict a match scenario.
 
-The launcher checks for a working Python and NumPy. On this computer the default Python's NumPy has an Intel/Apple Silicon mismatch, so the launcher can use the existing native Python runtime bundled with the desktop app. It does not change or install anything into your system Python. If that runtime is later removed, use the isolated setup below.
+The optional macOS launcher looks for a working Python/NumPy installation. For other platforms or a clean checkout, use the direct Python commands below.
 
 Predictions are probabilities of home win, draw and away win after regulation time, including stoppage time. They do not cover extra time or penalties. Entering two teams does not verify that an actual fixture exists.
 
@@ -51,15 +49,15 @@ After evaluation, the selected model type is fitted again on **all available com
 
 **Log loss:** lower is better; it penalizes confident wrong predictions. **Accuracy:** the fraction for which the highest-probability outcome happened. **Multiclass Brier score:** another probability error measure, saved in `evaluation.json` (sum across all three outcomes, without dividing by three). Probabilities have not been calibrated separately. One test season is an initial check, not reliable evidence of an enduring advantage.
 
-## Commands, when you want to learn Terminal
+## Command-line usage
 
-Open Terminal, type `cd ` with a trailing space, drag this folder into Terminal and press Return. Then:
+From `Models/Starter`, using an activated environment with NumPy installed:
 
 ```sh
-./run.command download
-./run.command train
-./run.command teams
-./run.command predict --home "Arsenal FC" --away "Liverpool FC" --date 2026-11-21
+python start.py download
+python start.py train
+python start.py teams
+python start.py predict --home "Arsenal FC" --away "Liverpool FC" --date 2026-11-21
 ```
 
 The final line is a **hypothetical scenario**, not a claim about the fixture schedule. Refresh and retrain before current predictions. A future date does not simulate intervening fixtures; the model always uses the state at the latest loaded result. A date before the training cutoff is rejected.
@@ -67,24 +65,25 @@ The final line is a **hypothetical scenario**, not a claim about the fixture sch
 To reproduce a historical cutoff after downloading the data:
 
 ```sh
-./run.command train --as-of 2026-07-01
+python start.py train --as-of 2026-07-01
 ```
 
 This includes results strictly before July 1, 2026. It cannot reconstruct when historical corrections first appeared in the source.
 
-## A separate Python environment, when you are ready
+## Isolated Python environment
 
 You can keep this project's packages isolated from other projects:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python3 -m pip install -r requirements.txt
-./run.command train
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python start.py --help
 ```
 
-The package-installation step needs internet access. A fresh virtual environment normally avoids the existing system NumPy mismatch; if it persists, check that your Python and installed packages both target Apple Silicon. The launcher prefers this `.venv` when it works.
+Package installation and the explicit download require network access. The launcher prefers a working local `.venv`. On Windows, activate the environment using the platform-specific activation command.
 
-## What to learn first
+## Suggested experiments
 
 Try one experiment at a time:
 
